@@ -1,0 +1,59 @@
+<div class="page-background">
+<div class="container mt-4">
+
+  <!-- Pending Requests -->
+  <h4>Friend Requests</h4>
+  <div *ngIf="requests.length; else noReq">
+    <div class="card p-2 mb-2" *ngFor="let r of requests">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <img [src]="r.sender.profilePic || 'https://via.placeholder.com/50'" class="rounded-circle me-2" width="40"
+            height="40">
+          <span>{{ r.sender.username }}</span>
+        </div>
+        <div class="d-flex align-items-center">
+          <!-- Pending status badge -->
+          <span class="badge bg-warning me-2">{{ r.status }}</span>
+          <button *ngIf="r.status === 'PENDING'" class="btn btn-sm btn-success me-2"
+            (click)="accept(r.id)">Accept</button>
+          <button *ngIf="r.status === 'PENDING'" class="btn btn-sm btn-danger" (click)="reject(r.id)">Reject</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #noReq>
+    <p class="text-muted">No pending requests</p>
+  </ng-template>
+
+  <hr>
+
+  <!-- Friends List -->
+  <h4>My Friends</h4>
+  <p class="text-danger" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <div class="row" *ngIf="friends.length; else noFriends">
+    <div class="col-md-3 mb-3" *ngFor="let friend of friends">
+      <div class="card text-center p-3 shadow-sm">
+        <img [src]="friend.profilePic || 'https://via.placeholder.com/100'" class="rounded-circle mx-auto" width="80"
+          height="80">
+        <p class="mt-2 mb-2 fw-semibold">{{ friend.username }}</p>
+
+        <!-- MESSAGE BUTTON -->
+        <button class="btn btn-sm btn-primary me-2" (click)="messageFriend(friend.id)">
+          Message
+        </button>
+
+        <!-- REMOVE FRIEND BUTTON -->
+        <button class="btn btn-sm btn-danger mt-2" (click)="removeFriend(friend.id)">
+          Remove Friend
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noFriends>
+    <p class="text-muted">No friends found.</p>
+  </ng-template>
+
+</div></div>

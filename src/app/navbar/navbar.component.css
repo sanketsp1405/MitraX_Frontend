@@ -1,0 +1,179 @@
+/* ================================
+   Navbar Base
+================================ */
+.navbar {
+  position: sticky; /* or 'fixed' if you want it always visible */
+  top: 0;
+  width: 100%;
+  z-index: 1050; /* ensures it stays above other content */
+  background-color: #0d1b2a; /* keep your original bg color */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+
+/* ================================
+   Logo
+================================ */
+.navbar-logo {
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #b58840;
+  box-shadow: 0 0 10px rgba(181,136,64,0.7);
+}
+
+/* ================================
+   Nav Links
+================================ */
+.navbar-nav .nav-link {
+  color: #e0a83a !important;
+  margin-right: 6px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  background: rgba(181,136,64,0.18);
+  color: #ffd27a !important;
+}
+
+/* ================================
+   Search Bar
+================================ */
+.navbar input[type="search"] {
+  background: #132238;
+  border: 1px solid #b58840;
+  color: #f5d27a;
+}
+
+.navbar input::placeholder {
+  color: #c9b37c;
+}
+
+.navbar input:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(181,136,64,0.7);
+}
+
+/* Search results dropdown */
+.list-group {
+  background: #0d1b2a;
+  border: 1px solid #b58840;
+}
+
+.list-group-item {
+  background: transparent;
+  color: #e0c27a;
+  border-bottom: 1px solid rgba(181,136,64,0.2);
+}
+
+.list-group-item:hover {
+  background: rgba(181,136,64,0.15);
+}
+
+/* ================================
+   Profile Section
+================================ */
+.navbar .rounded-circle {
+  border: 2px solid #b58840;
+  box-shadow: 0 0 8px rgba(181,136,64,0.6);
+}
+
+.navbar span {
+  color: #f1c86b;
+  font-weight: 500;
+}
+
+/* ================================
+   Notification Bell
+================================ */
+.navbar .btn.btn-light {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #b58840;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.navbar .btn.btn-light i {
+  font-size: 1.4rem;
+  color: #f0a210;
+}
+
+/* Hover glow */
+.navbar .btn.btn-light:hover {
+  box-shadow: 0 0 14px rgba(181,136,64,0.9);
+}
+
+/* 🔴 Notification Badge */
+.navbar .badge {
+  background: #b58840 !important;
+  color: #0d1b2a;
+  font-size: 0.65rem;
+  padding: 4px 6px;
+  animation: badge-pulse 1.6s infinite;
+}
+
+/* Bell shake if unread */
+.navbar .btn.btn-light:has(.badge) i {
+  animation: bell-shake 2s infinite;
+}
+
+@keyframes bell-shake {
+  0% { transform: rotate(0); }
+  10% { transform: rotate(8deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(0); }
+}
+
+/* Badge pulse */
+@keyframes badge-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(181,136,64,0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(181,136,64,0); }
+  100% { box-shadow: 0 0 0 0 rgba(181,136,64,0); }
+}
+
+/* ================================
+   Notification Dropdown FIX
+================================ */
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 115%;        /* just below bell */
+  right: 0;         /* align right edge */
+  left: auto;
+  min-width: 320px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 3000;
+}
+
+/* Mobile safe */
+@media (max-width: 768px) {
+  .notification-dropdown {
+    right: -40px;
+    min-width: 260px;
+  }
+}
+
+
+/* ================================
+   Logout Button
+================================ */
+.btn-outline-danger {
+  border-color: #b58840;
+  color: #f1c86b;
+}
+
+.btn-outline-danger:hover {
+  background: #b58840;
+  color: #0d1b2a;
+}

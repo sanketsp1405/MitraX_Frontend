@@ -1,0 +1,23 @@
+<div class="card mb-3">
+  <div class="card-body">
+
+    <h6>{{ post.user.username }}</h6>
+    <p>{{ post.content }}</p>
+    
+
+    <img *ngIf="post.imageUrl"
+         [src]="post.imageUrl"
+         class="img-fluid mb-2">
+
+    <div>
+      <button
+        class="btn btn-sm"
+        [class.btn-primary]="liked"
+        [class.btn-outline-primary]="!liked"
+        (click)="toggleLike()">
+        ❤️ Like ({{ likesCount }})
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,286 @@
+/* ================================
+   Page Background – Royal Theme
+================================ */
+.page-background {
+  min-height: 100vh;
+  padding: 20px 0;
+  background-color: #0d1b2a;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.page-background::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/papirus.png');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ================================
+   Feed Container
+================================ */
+.feed-container {
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  font-family: 'Cinzel', 'Georgia', serif;
+  color: #f0e1c6;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================================
+   Card Styling
+================================ */
+.card {
+  background-color: #12233f;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #f0e1c6;
+  border: 1px solid #b58840;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.7);
+}
+
+/* ================================
+   Create Post
+================================ */
+.card-body textarea {
+  border-radius: 12px;
+  border: 1px solid #b58840;
+  padding: 12px;
+  background-color: #0d1b2a;
+  color: #f0e1c6;
+  resize: none;
+}
+
+.card-body textarea::placeholder {
+  color: rgba(240, 225, 198, 0.6);
+}
+
+.card-body input[type="file"] {
+  border-radius: 12px;
+  background-color: #12233f;
+  color: #f0e1c6;
+  border: 1px solid #b58840;
+}
+
+/* ================================
+   Buttons
+================================ */
+.btn-primary {
+  background-color: #1f4e79;
+  color: #f0e1c6;
+  border: 1px solid #b58840;
+  border-radius: 12px;
+  padding: 8px 20px;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background-color: #1760a5;
+  box-shadow: 0 0 10px rgba(181,136,64,0.6);
+  color: #f0e1c6;
+}
+
+/* ================================
+   Post Image
+================================ */
+.post-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* ================================
+   Profile Pic
+================================ */
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #b58840;
+}
+
+/* ================================
+   Like Button
+================================ */
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #b58840;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.like-btn:hover {
+  transform: scale(1.1);
+  color: #f0e1c6;
+}
+
+.like-btn.liked {
+  color: #e0245e;
+  transform: scale(1.2);
+}
+
+/* ================================
+   Timestamp
+================================ */
+.card-footer small.text-muted {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+/* ================================
+   Footer Flex Alignment
+================================ */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Align comments inside footer horizontally */
+.card-footer app-comments {
+  flex: 1; /* take remaining space */
+  margin: 0 10px;
+}
+
+/* ================================
+   Trending
+================================ */
+.card.list-group {
+  border: 1px solid #b58840;
+}
+
+.card.list-group .list-group-item {
+  background-color: #12233f;
+  color: #f0e1c6;
+  border-bottom: 1px solid #b58840;
+}
+
+.card.list-group .list-group-item:last-child {
+  border-bottom: none;
+}
+
+.card.list-group .list-group-item:hover {
+  background-color: #1f2d4b;
+  cursor: pointer;
+}
+
+/* ================================
+   Loading Text
+================================ */
+.text-center.my-4 {
+  color: #f0e1c6;
+  font-weight: 500;
+}
+
+/* ================================
+   Scrollbar
+================================ */
+.feed-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.feed-container::-webkit-scrollbar-thumb {
+  background-color: #b58840;
+  border-radius: 3px;
+}
+
+.feed-container::-webkit-scrollbar-thumb:hover {
+  background-color: #e0c17a;
+}
+
+/* ======================================================
+   🔥 COMMENT SECTION FIX (INSTAGRAM STYLE ISOLATION)
+====================================================== */
+app-comments {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+}
+
+.card-footer app-comments {
+  padding: 0;
+  margin: 0;
+}
+
+.comments-box {
+  background: transparent;
+  border: none;
+  padding-top: 6px;
+  color: #f0e1c6;
+  font-size: 0.9rem;
+}
+
+.comments-box * {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.comment-item {
+  padding: 4px 0;
+}
+
+.comment-item strong {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.comment-item p {
+  display: inline;
+  margin: 0;
+  color: #f0e1c6;
+}
+
+.comment-item small {
+  display: none;
+}
+
+.comments-box .input-group {
+  border-top: 1px solid rgba(240,225,198,0.15);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+.comments-box input {
+  background: transparent !important;
+  border: none !important;
+  color: #f0e1c6;
+  padding: 4px 0;
+}
+
+.comments-box input::placeholder {
+  color: rgba(240,225,198,0.6);
+}
+
+.comments-box button {
+  background: transparent;
+  border: none;
+  color: #1da1f2;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.comments-box button:hover {
+  color: #4db5ff;
+}

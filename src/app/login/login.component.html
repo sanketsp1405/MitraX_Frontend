@@ -1,0 +1,35 @@
+
+<div class="page-background">
+<div class="auth-container">
+  
+
+  <h2> Login </h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+    <input
+      type="text"
+      placeholder="Royal Username"
+      formControlName="username"
+    >
+
+    <input
+      type="password"
+      placeholder="Secret Passphrase"
+      formControlName="password"
+    >
+
+    <button type="submit">Seal <br>& <br> Enter</button>
+
+    <p class="error" *ngIf="errorMsg">
+      ⚔️ Access Denied by the Crown
+    </p>
+
+  </form>
+
+  <p>
+    New to the Kingdom?
+    <a routerLink="/register">Request Royal Entry</a>
+  </p>
+</div>
+</div>

@@ -1,0 +1,119 @@
+<nav class="navbar navbar-expand-lg ">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="/home">
+      <img src="assets/logo.png" alt="MitraX Logo" class="navbar-logo" />
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Left links -->
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" routerLink="/home">Home</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/profile">Profile</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/friends">Friends</a></li>
+    </ul>
+
+    <!-- 🔍 Search bar -->
+    <div class="position-relative me-3" style="width:250px;">
+      <input type="search"
+             class="form-control"
+             placeholder="Search users..."
+             [(ngModel)]="searchText"
+             (input)="search()"
+             (click)="$event.stopPropagation()" />
+
+      <div class="list-group position-absolute w-100 shadow"
+           *ngIf="showDropdown"
+           style="top:100%; z-index:2000;"
+           (click)="$event.stopPropagation()">
+
+        <div class="list-group-item d-flex justify-content-between align-items-center"
+             *ngFor="let user of results">
+
+          <div class="d-flex align-items-center"
+               style="cursor:pointer"
+               (click)="openProfile(user.id)">
+            <img [src]="user.profilePic || 'https://via.placeholder.com/40'"
+                 width="40"
+                 height="40"
+                 class="rounded-circle me-2" />
+            <strong>{{ user.username }}</strong>
+          </div>
+
+          <button class="btn btn-sm btn-outline-primary"
+                  [disabled]="sentRequests.has(user.id)"
+                  (click)="sendRequest(user.id); $event.stopPropagation()">
+            {{ sentRequests.has(user.id) ? 'Request Sent' : 'Add Friend' }}
+          </button>
+        </div>
+
+        <div class="list-group-item text-center"
+             *ngIf="results.length === 0">
+          No users found
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="d-flex align-items-center me-3"
+         style="cursor:pointer"
+         (click)="openProfile(myId)">
+      <img [src]="userProfile?.profilePic || 'https://via.placeholder.com/40'"
+           width="40"
+           height="40"
+           class="rounded-circle me-2" />
+      <span>{{ userProfile?.username || 'User' }}</span>
+    </div>
+
+    <!-- 🔔 Notifications -->
+    <div class="notification-wrapper position-relative me-3">
+      <button class="btn btn-light position-relative" (click)="toggleNotifications($event)">
+        <i class="bi bi-bell"></i>
+        <span class="badge position-absolute top-0 start-100 translate-middle" *ngIf="unreadCount() > 0">
+          {{ unreadCount() }}
+        </span>
+      </button>
+
+      <div class="dropdown-menu show notification-dropdown" *ngIf="showNotifications" (click)="$event.stopPropagation()">
+
+        <div class="dropdown-item text-center text-muted" *ngIf="notifications.length === 0">
+          No notifications
+        </div>
+
+        <div class="dropdown-item d-flex align-items-center"
+             *ngFor="let n of notifications"
+             [class.fw-bold]="!n.isRead"
+             style="cursor:pointer"
+             (click)="handleNotificationClick(n, $event)">
+
+          <img *ngIf="n.senderProfilePic" [src]="n.senderProfilePic" width="30" height="30" class="rounded-circle me-2">
+
+          <div class="d-flex flex-column">
+            <span>
+              <strong *ngIf="n.type === 'friend_request'">Friend Request:</strong>
+              <span *ngIf="n.type !== 'friend_request'">{{ n.senderName ? n.senderName + ': ' : '' }}</span>
+              {{ n.message }}
+            </span>
+
+            <!-- Friend request actions -->
+            <div *ngIf="n.type === 'friend_request'" class="mt-1">
+              <button class="btn btn-sm btn-success me-1" (click)="acceptRequest(n); $event.stopPropagation()">Accept</button>
+              <button class="btn btn-sm btn-danger" (click)="rejectRequest(n); $event.stopPropagation()">Reject</button>
+            </div>
+          </div>
+
+          <div class="small text-muted ms-auto">{{ n.createdAt | date:'short' }}</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+
+  </div>
+</nav>

@@ -1,0 +1,36 @@
+
+<div class="page-background">
+<div class="auth-container">
+ 
+
+  <h2>Registration</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+    <input
+      type="text"
+      placeholder="Chosen Royal Name"
+      formControlName="username"
+    >
+
+    <input
+      type="email"
+      placeholder="Messenger Email"
+      formControlName="email"
+    >
+
+    <input
+      type="password"
+      placeholder="Secret Passphrase"
+      formControlName="password"
+    >
+
+    <button type="submit">SEAL</button>
+  </form>
+
+  <p>
+    Already sworn allegiance?
+    <a routerLink="/login">Return to Gate</a>
+  </p>
+</div>
+</div>

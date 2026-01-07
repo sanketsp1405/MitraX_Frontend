@@ -1,0 +1,101 @@
+/* ================================
+   Instagram-style Comment Dropdown
+================================ */
+
+.comments-box {
+  margin-top: 1px;
+}
+
+/* Comment icon */
+.ig-comment-toggle {
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #b58840;
+
+  /* FIX */
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.ig-comment-toggle:hover {
+  color: #f0e1c6;
+}
+
+/* Dropdown */
+.ig-comments-dropdown {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(181,136,64,0.4);
+  animation: slideDown 0.25s ease;
+}
+
+/* Animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Single comment */
+.ig-comment {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #f0e1c6;
+}
+
+/* Username */
+.ig-username {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* Comment text */
+.ig-text {
+  color: rgba(240,225,198,0.9);
+}
+
+/* Time */
+.ig-time {
+  font-size: 0.7rem;
+  color: rgba(240,225,198,0.5);
+  margin-left: 2px;
+}
+
+/* Add comment */
+.ig-add-comment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ig-add-comment input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f0e1c6;
+  font-size: 0.9rem;
+}
+
+.ig-add-comment input::placeholder {
+  color: rgba(240,225,198,0.5);
+}
+
+.ig-add-comment button {
+  background: none;
+  border: none;
+  color: #1f9cff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ig-add-comment button:hover {
+  color: #4fb3ff;
+}

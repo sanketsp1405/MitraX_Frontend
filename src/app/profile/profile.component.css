@@ -1,0 +1,196 @@
+/* ================================
+   Page Background – Royal Theme
+================================ */
+.page-background {
+  min-height: 100vh;
+  padding: 20px 0;
+  background-color: #0d1b2a; /* deep navy for full page */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Optional parchment texture overlay */
+.page-background::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/papirus.png');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ----------------- Container ----------------- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 15px;
+  font-family: 'Cinzel', 'Georgia', serif;
+  z-index: 1;
+}
+
+/* ----------------- Royal Card ----------------- */
+.royal-card {
+  position: relative;
+  border: 5px solid #b58840; /* bronze frame */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+  background-color: #1b2a4d; /* slightly lighter navy for card */
+  color: #f0e1c6;
+}
+
+/* ----------------- Cover Photo ----------------- */
+.card-img-top {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-bottom: 5px solid #b58840; /* bronze frame line */
+}
+
+/* ----------------- Profile Picture ----------------- */
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 5px solid #b58840; /* royal bronze border */
+  margin-top: -70px; /* overlaps cover image */
+  object-fit: cover;
+  background-color: #f0e1c6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 5;
+}
+
+.profile-pic:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(181,136,64,0.6);
+}
+
+/* ----------------- Profile Info Section ----------------- */
+.card-body {
+  padding: 40px 20px 20px 20px;
+  text-align: center;
+  background-color: #162641; /* dark navy */
+  border-top: 5px solid #b58840;
+  border-radius: 0 0 20px 20px;
+}
+
+/* ----------------- User Info ----------------- */
+.card-body h3 {
+  font-weight: 600;
+  margin-top: 10px;
+  color: #f0e1c6;
+}
+
+.card-body h6 {
+  color: #d4af37; /* bronze text */
+  font-size: 14px;
+}
+
+.card-body p {
+  color: #f0e1c6;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* ----------------- Buttons ----------------- */
+.royal-btn {
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  background-color: #b58840; /* bronze button */
+  color: #0d1b2a; /* dark navy text */
+  font-family: 'Cinzel Decorative', serif;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 20px auto 0;
+  display: block;
+  box-shadow: inset -6px -6px 12px rgba(0,0,0,0.4),
+              inset 6px 6px 12px rgba(255,255,255,0.08),
+              0 12px 30px rgba(0,0,0,0.7);
+  transition: all 0.2s ease;
+}
+
+.royal-btn:hover {
+  box-shadow: inset -6px -6px 12px rgba(0,0,0,0.5),
+              0 14px 35px rgba(181,136,64,0.9);
+}
+
+.royal-btn:active {
+  transform: translateY(4px) scale(0.97);
+}
+
+.royal-btn-outline {
+  border-radius: 50px;
+  border: 2px solid #b58840;
+  background: transparent;
+  color: #f0e1c6;
+  padding: 10px 28px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.royal-btn-outline:hover {
+  background: #b58840;
+  color: #0d1b2a;
+}
+
+/* ----------------- Edit Form Card ----------------- */
+.royal-edit-card {
+  border: 3px solid #b58840;
+  border-radius: 14px;
+  background-color: #162641; /* navy background */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  color: #f0e1c6;
+}
+
+/* ----------------- Form Inputs ----------------- */
+.form-control {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 1px solid #b58840;
+  background-color: #0d1b2a;
+  color: #f0e1c6;
+}
+
+.form-control:focus {
+  border-color: #f0e1c6;
+  box-shadow: inset 0 0 6px rgba(181,136,64,0.5);
+  background-color: #0d1b2a;
+  color: #f0e1c6;
+}
+
+/* ----------------- Labels ----------------- */
+label {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: block;
+  color: #d4af37;
+}
+
+/* ----------------- Messages ----------------- */
+.text-success { color: #3b6d3b; font-weight: 500; margin-top: 10px; }
+.text-danger { color: #8b1e1e; font-weight: 500; margin-top: 10px; }
+
+/* ----------------- Responsive ----------------- */
+@media (max-width: 768px) {
+  .card-img-top { height: 180px; }
+  .profile-pic { width: 100px; height: 100px; margin-top: -50px; }
+}
+
+@media (max-width: 480px) {
+  .profile-pic { width: 80px; height: 80px; margin-top: -40px; }
+  .royal-btn { width: 100px; height: 100px; font-size: 12px; }
+  .royal-btn-outline { padding: 6px 18px; font-size: 13px; }
+}

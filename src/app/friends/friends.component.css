@@ -1,0 +1,197 @@
+/* ================================
+   Page Background – Royal Theme
+================================ */
+.page-background {
+  min-height: 100vh;
+  padding: 20px 0;
+  background-color: #0d1b2a; /* deep navy background for full page */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative; /* for any overlays if needed */
+}
+
+/* Optional subtle parchment texture overlay */
+.page-background::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/papirus.png');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure container stays above overlay */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ================================
+   Container – Royal Theme
+================================ */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  font-family: "Cinzel", "Georgia", serif;
+  color: #f0e1c6; /* light golden text */
+  background-color: #0d1b2a; /* deep navy background */
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Section headings */
+h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #b58840; /* bronze heading */
+  border-bottom: 2px solid #b58840;
+  padding-bottom: 5px;
+  text-shadow: 0 0 2px rgba(181,136,64,0.5);
+}
+
+/* Card styling for requests and friends */
+.card {
+  background-color: #12233f; /* slightly lighter navy for cards */
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: #f0e1c6;
+  border: 1px solid #b58840; /* bronze border */
+}
+
+/* Hover effect for cards */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Friend request section images */
+.card .d-flex img {
+  border: 2px solid #b58840; /* bronze frame */
+  transition: transform 0.2s, box-shadow 0.3s;
+  border-radius: 50%;
+}
+
+/* Hover effect on profile image */
+.card .d-flex img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(181,136,64,0.6);
+}
+
+/* Buttons styling */
+.btn {
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 18px;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+/* Hover effect for all buttons */
+.btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Accept button – royal green/gold */
+.btn-success {
+  background-color: #2ecc71; /* elegant green */
+  color: #0d1b2a;
+  border: 1px solid #b58840;
+}
+
+.btn-success:hover {
+  background-color: #27ae60;
+  color: #f0e1c6;
+  border-color: #b58840;
+  box-shadow: 0 0 10px rgba(181,136,64,0.6);
+}
+
+/* Reject button – bronze/red royal */
+.btn-danger {
+  background-color: #b58840;
+  color: #0d1b2a;
+  border: 1px solid #f0e1c6;
+}
+
+.btn-danger:hover {
+  background-color: #a06d30;
+  color: #f0e1c6;
+  box-shadow: 0 0 10px rgba(181,136,64,0.6);
+}
+
+/* Message button – royal blue */
+.btn-primary {
+  background-color: #1f4e79; /* deep royal blue */
+  color: #f0e1c6;
+  border: 1px solid #b58840;
+}
+
+.btn-primary:hover {
+  background-color: #1760a5;
+  color: #f0e1c6;
+  box-shadow: 0 0 10px rgba(181,136,64,0.6);
+}
+
+/* Badge styling */
+.badge {
+  font-size: 0.8rem;
+  padding: 0.35em 0.6em;
+  border-radius: 12px;
+  font-weight: 600;
+  text-shadow: 0 0 2px rgba(0,0,0,0.4);
+}
+
+/* PENDING badge – gold */
+.badge.bg-warning {
+  background-color: #b58840;
+  color: #0d1b2a;
+  border: 1px solid #f0e1c6;
+  text-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+/* Friends grid */
+.row {
+  margin-top: 10px;
+}
+
+/* Friend card text */
+.card p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+}
+
+/* Smooth transition for images and buttons */
+img, .btn {
+  transition: all 0.2s ease-in-out;
+}
+
+/* No friends / no requests message styling */
+.text-muted {
+  font-style: italic;
+  text-align: center;
+  margin-top: 10px;
+  color: #c4c4c4;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .col-md-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .col-md-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}

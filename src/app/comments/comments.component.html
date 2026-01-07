@@ -1,0 +1,27 @@
+<div class="comments-box">
+
+  <!-- Comment Toggle -->
+  <div class="ig-comment-toggle" (click)="toggleComments()">
+    <i class="fa-solid fa-comment"></i>
+    <span class="comment-count">{{ comments.length }}</span>
+  </div>
+
+  <!-- Dropdown Comments -->
+  <div class="ig-comments-dropdown" *ngIf="showComments">
+
+ <div *ngFor="let c of comments" class="ig-comment">
+  <span class="ig-username">{{ c.userName || 'User' }}</span>
+  <span class="ig-text">{{ c.commentText }}</span>
+  <div class="ig-time">{{ c.createdAt | date:'short' }}</div>
+</div>
+
+
+    <!-- Add comment -->
+    <div class="ig-add-comment">
+      <input type="text" placeholder="Add a comment..." [(ngModel)]="commentText" />
+      <button (click)="addComment()">Post</button>
+    </div>
+
+  </div>
+
+</div>

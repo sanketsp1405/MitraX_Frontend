@@ -1,0 +1,44 @@
+<div class="page-background">
+  <div class="container mt-4">
+    <div class="row g-3">
+
+      <!-- Conversations List -->
+      <div class="col-md-3">
+        <h5>Conversations</h5>
+        <div class="list-group conversation-list">
+          <button class="list-group-item list-group-item-action" *ngFor="let msg of conversations"
+            (click)="openChat(msg.sender.id === myId ? msg.receiver.id : msg.sender.id)">
+            <strong>{{ msg.sender.id === myId ? msg.receiver.username : msg.sender.username }}</strong>
+            <br>
+            <small>{{ msg.content }}</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="col-md-9" *ngIf="selectedUserId">
+        <h5>Chat</h5>
+
+        <div class="chat-box mb-3">
+          <div *ngFor="let m of chatMessages" [class.text-end]="m.sender.id === myId" class="mb-2">
+            <span class="badge" [class.bg-primary]="m.sender.id === myId" [class.bg-secondary]="m.sender.id !== myId">
+              {{ m.content }}
+            </span>
+            <div>
+              <small class="text-muted">{{ m.sentAt | date:'short' }}</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Send Box -->
+        <div class="input-group">
+          <input type="text" class="form-control" [(ngModel)]="newMessage" placeholder="Type a message..."
+            (keyup.enter)="send()">
+          <button class="btn btn-send" (click)="send()" [disabled]="!newMessage.trim()">Send</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

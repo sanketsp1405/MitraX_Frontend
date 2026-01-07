@@ -1,0 +1,62 @@
+/* ================================
+   Royal Theme Footer – Matching Homepage
+================================ */
+footer {
+  background-color: #0d1b2a; /* deep navy background like homepage */
+  color: #f0e1c6; /* light golden text */
+  text-align: center;
+  padding: 20px 0;
+  font-family: 'Cinzel', 'Georgia', serif;
+  border-top: 2px solid #b58840; /* bronze border for elegance */
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.3);
+}
+
+footer a {
+  color: #b58840; /* bronze links */
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+footer a:hover {
+  color: #f0e1c6; /* light gold on hover */
+  text-shadow: 0 0 4px rgba(181,136,64,0.7);
+  transform: scale(1.05);
+}
+
+/* Social icons in footer */
+footer .mt-2 a {
+  margin: 0 8px;
+  font-size: 1.3rem;
+  color: #b58840;
+  transition: all 0.3s ease;
+}
+
+footer .mt-2 a:hover {
+  color: #f0e1c6;
+  transform: scale(1.2);
+  text-shadow: 0 0 6px rgba(181,136,64,0.8);
+}
+
+/* Optional: add subtle golden hover glow behind icons */
+footer .mt-2 a:hover::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle, rgba(245,215,110,0.4) 0%, transparent 70%);
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Make footer responsive */
+@media (max-width: 768px) {
+  footer a {
+    display: block;
+    margin: 5px 0;
+  }
+}

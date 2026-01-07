@@ -1,0 +1,209 @@
+/* ================================
+   Royal Auth Page Theme
+================================ */
+/* ================================
+   Page Background – Royal Palace Mood
+================================ */
+.page-background {
+  min-height: 100vh;
+  padding: 50px 0;
+  background-color: #0d1b2a; /* deep navy background for full page */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Optional subtle parchment texture overlay */
+.page-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/papirus.png');
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Center auth container above texture */
+.auth-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep all previous .auth-container CSS intact */
+/* (dark royal/navy background, bronze border, gold text, etc.) */
+
+/* Page background – deep royal palace mood */
+
+
+/* Letter container */
+.auth-container {
+  width: 420px;
+  margin: 90px auto;
+  padding: 50px 45px;
+  background: linear-gradient(180deg, #12233f, #0d1b2a); /* darker royal blue/navy */
+  border-radius: 12px;
+  position: relative;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    inset 0 0 30px rgba(181, 136, 64, 0.25); /* bronze glow inside */
+  border: 3px solid #b58840; /* bronze frame */
+  color: #f0e1c6; /* light gold text */
+}
+
+/* Letter rough edges */
+.auth-container::before,
+.auth-container::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  height: 12px;
+  background: radial-gradient(circle, rgba(0,0,0,0.2) 20%, transparent 70%);
+}
+
+.auth-container::before {
+  top: -12px;
+}
+
+.auth-container::after {
+  bottom: -12px;
+}
+
+/* Wax seal */
+.auth-container .seal {
+  position: absolute;
+  top: -35px;
+  right: 30px;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at top, #9b1c1c, #5a0b0b);
+  border-radius: 50%;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #f5d76e; /* golden letters */
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+/* Heading – royal decree */
+.auth-container h2 {
+  text-align: center;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: 26px;
+  margin-bottom: 35px;
+  letter-spacing: 2px;
+  color: #b58840; /* bronze heading */
+  text-transform: uppercase;
+  text-shadow: 0 0 2px rgba(245,215,110,0.6); /* subtle gold glow */
+}
+
+/* Inputs – royal ink on dark parchment */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 16px 0;
+  border-radius: 6px;
+  border: 1px solid #b58840; /* bronze border */
+  background: rgba(255, 248, 220, 0.05); /* slightly transparent parchment */
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  color: #f0e1c6; /* light gold */
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: rgba(240, 225, 198, 0.5);
+}
+
+input:focus {
+  border-color: #f5d76e; /* gold highlight */
+  box-shadow: inset 0 0 6px rgba(245,215,110,0.4);
+  background: rgba(255,248,220,0.1);
+}
+
+/* Royal sign button – wax seal style */
+button {
+  width: 120px;
+  height: 120px;
+  margin: 30px auto 0;
+  display: block;
+  border-radius: 50%;
+  border: 3px solid #6d0f0f;
+  background:
+    radial-gradient(circle at top left, #c72a2a, #7a0f0f 70%);
+  color: #f5d76e;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    inset -6px -6px 12px rgba(0, 0, 0, 0.4),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.7);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Wax texture */
+button::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,215,110,0.15), transparent 70%);
+}
+
+/* Pressed seal effect */
+button:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    inset -8px -8px 14px rgba(0, 0, 0, 0.6),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.05);
+}
+
+/* Hover – subtle golden glow */
+button:hover {
+  box-shadow:
+    inset -6px -6px 12px rgba(0, 0, 0, 0.5),
+    0 14px 35px rgba(181,136,64,0.9);
+}
+
+/* Error message */
+.error {
+  color: #e07b39; /* bronze/redish text for error */
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Footer text inside auth container */
+.auth-container p {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 14px;
+  color: #f0e1c6;
+}
+
+.auth-container a {
+  color: #b58840;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.auth-container a:hover {
+  color: #f0e1c6;
+  text-decoration: underline;
+}

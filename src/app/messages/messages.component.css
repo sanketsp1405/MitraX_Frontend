@@ -1,0 +1,157 @@
+/* ================================
+   Page Background – Royal Palace Mood
+================================ */
+.page-background {
+  min-height: 100vh;
+  padding: 20px 0;
+  background-color: #0d1b2a; /* deep navy background for full page */
+  font-family: 'Cinzel', 'Georgia', serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Optional parchment texture overlay */
+.page-background::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/papirus.png');
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Container */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  color: #ffffff;
+}
+
+/* Section headings */
+h5 {
+  color: #b58840;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-shadow: 0 0 2px rgba(181,136,64,0.5);
+}
+
+/* Conversations list */
+.conversation-list .list-group-item {
+  background-color: #12233f;
+  color: #ffffff;
+  border: 1px solid #b58840;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  padding: 10px 14px;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+.conversation-list .list-group-item:hover {
+  background-color: #1a3054;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(181,136,64,0.4);
+}
+
+/* Chat box */
+.chat-box {
+  max-height: 450px;
+  width: 100%; /* take full width of column */
+  overflow-y: auto;
+  padding: 15px;
+  background-color: #12233f;
+  border: 2px solid #b58840;
+  border-radius: 12px;
+  box-sizing: border-box; /* include padding in width */
+}
+
+/* Chat messages */
+.badge {
+  padding: 10px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 6px;
+  max-width: 70%;
+  word-wrap: break-word;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Sent messages – blue/royal */
+.badge.bg-primary {
+  background-color: #1f4e79;
+  color: #ffffff;
+  margin-left: auto;
+  text-align: right;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Received messages – bronze */
+.badge.bg-secondary {
+  background-color: #fefefe;
+  color: #0d1b2a;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Timestamp */
+.text-muted {
+  font-size: 11px;
+  color: #fffdfd;
+}
+
+/* Input group */
+.input-group .form-control {
+  border-radius: 12px;
+  border: 1px solid #b58840;
+  background-color: #1a3054;
+  color: #ffffff;
+}
+.input-group .form-control::placeholder {
+  color: #ffffff;
+}
+
+/* Send button */
+.btn-send {
+  background-color: #2ecc71;
+  border: 1px solid #b58840;
+  border-radius: 12px;
+  color: #0d1b2a;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-send:hover {
+  background-color: #27ae60;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(181,136,64,0.6);
+}
+
+/* Scrollbar styling */
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: #b58840;
+  border-radius: 4px;
+}
+.chat-box::-webkit-scrollbar-track {
+  background-color: #12233f;
+}
+@media (max-width: 768px) {
+  .chat-box {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-box {
+    max-height: 350px;
+  }
+}

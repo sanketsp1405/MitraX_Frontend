@@ -1,0 +1,12 @@
+.list-group-item {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.list-group-item:hover {
+  background-color: #010101;
+}
+
+.list-group-item-secondary {
+  background-color: #196abb;
+}

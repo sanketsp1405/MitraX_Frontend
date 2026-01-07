@@ -1,0 +1,50 @@
+<div class="page-background">
+  <div class="container feed-container mt-4">
+
+    <!-- CREATE POST -->
+    <div class="card create-post mb-4 shadow-sm">
+      <div class="card-body">
+        <textarea class="form-control mb-2" rows="2" placeholder="What's on your mind?" [(ngModel)]="newPost.content"></textarea>
+
+        <input type="file" class="form-control mb-2" (change)="onFileChange($event)">
+
+        <button class="btn btn-primary w-100" (click)="createPost()">Share</button>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="text-center my-4" *ngIf="loading">
+      Loading feed...
+    </div>
+
+    <!-- FEED -->
+    <div *ngFor="let post of posts" class="card post-card mb-4 shadow-sm">
+
+     <div class="card-header d-flex align-items-center">
+  <!-- Use user profile pic with fallback -->
+  <img [src]="post.user?.profilePic || 'https://via.placeholder.com/40'" 
+       class="profile-pic rounded-circle"  width="40" height="40">
+  <strong class="ms-2">{{ post.user?.username || 'User' }}</strong>
+</div>
+
+
+      <div class="card-body">
+        <p>{{ post.content }}</p>
+        <img *ngIf="post.imageUrl" [src]="getImageUrl(post)" class="post-image" />
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="card-footer d-flex justify-content-between align-items-center">
+        <button class="like-btn" [class.liked]="post.liked" (click)="toggleLike(post)">
+          ❤ {{ post.likesCount }}
+        </button>
+        <app-comments [postId]="post.id"></app-comments>
+        <small class="date">{{ post.createdAt | date:'short' }}</small>
+      </div>
+    </div>
+
+ 
+    
+
+  </div>
+</div>

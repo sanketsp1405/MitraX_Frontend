@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Notifications</h4>
+    <button class="btn btn-sm btn-primary" (click)="markAllAsRead()">
+      Mark All as Read
+    </button>
+  </div>
+
+  <ul class="list-group">
+    <li
+      class="list-group-item d-flex justify-content-between align-items-center"
+      *ngFor="let notif of notifications"
+      [class.list-group-item-secondary]="notif.isRead"
+      (click)="markAsRead(notif)"
+      style="cursor:pointer"
+    >
+      <span>{{ notif.message }}</span>
+      <small class="text-muted">
+        {{ notif.createdAt | date:'short' }}
+      </small>
+    </li>
+
+    <li class="list-group-item text-center text-muted"
+        *ngIf="notifications.length === 0">
+      No notifications
+    </li>
+  </ul>
+</div>

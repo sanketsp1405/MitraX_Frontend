@@ -1,0 +1,73 @@
+<div class="page-background">
+  <div class="container mt-4" *ngIf="user">
+
+    <!-- Profile Header – Royal Frame -->
+    <div class="card royal-card mb-4">
+      <div class="cover-frame">
+        <img [src]="preview['coverPhoto'] || 'https://via.placeholder.com/800x200'" class="card-img-top" alt="Cover">
+       
+      </div>
+
+      <div class="card-body text-center">
+        <img [src]="preview['profilePic'] || 'https://via.placeholder.com/150'" 
+             class="profile-pic mb-2">
+
+        <h3>{{ user.username }}</h3>
+        <h6>{{ user.email }}</h6>
+        <p>{{ user.bio || 'No bio available' }}</p>
+
+        <!-- 👤 OWN PROFILE -->
+        <button class="btn royal-btn" *ngIf="isOwnProfile && !editing" (click)="editProfile()">
+          Edit Profile
+        </button>
+
+        <!-- 👥 OTHER USER PROFILE -->
+        <button class="btn royal-btn-outline"
+                *ngIf="!isOwnProfile"
+                [disabled]="sentRequests.has(user.id) || isFriend(user.id)"
+                (click)="sendRequest(user.id); $event.stopPropagation()">
+          {{ sentRequests.has(user.id) ? 'Request Sent' : isFriend(user.id) ? 'Friend' : 'Add Friend' }}
+        </button>
+
+        <p class="text-success mt-2" *ngIf="successMsg">{{ successMsg }}</p>
+        <p class="text-danger mt-2" *ngIf="errorMsg">{{ errorMsg }}</p>
+      </div>
+    </div>
+
+    <!-- Edit Profile Form -->
+    <div class="card royal-edit-card p-3 mb-4" *ngIf="editing && isOwnProfile">
+      <h4>Edit Profile</h4>
+
+      <form (ngSubmit)="saveProfile()" enctype="multipart/form-data">
+
+        <div class="mb-2">
+          <label>Username</label>
+          <input class="form-control" [(ngModel)]="editForm.username" name="username">
+        </div>
+
+        <div class="mb-2">
+          <label>Email</label>
+          <input class="form-control" [(ngModel)]="editForm.email" name="email">
+        </div>
+
+        <div class="mb-2">
+          <label>Bio</label>
+          <textarea class="form-control" [(ngModel)]="editForm.bio" name="bio"></textarea>
+        </div>
+
+        <div class="mb-2">
+          <label>Profile Picture</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event, 'profilePic')">
+        </div>
+
+        <div class="mb-2">
+          <label>Cover Photo</label>
+          <input type="file" class="form-control" (change)="onFileSelected($event, 'coverPhoto')">
+        </div>
+
+        <button class="btn royal-btn">Save</button>
+        <button class="btn royal-btn-outline ms-2" type="button" (click)="cancelEdit()">Cancel</button>
+      </form>
+    </div>
+  </div>
+</div>
